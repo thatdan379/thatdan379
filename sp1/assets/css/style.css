@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Ted the Teddy Rabbit — main stylesheet
+   ========================================================================== */
+
+*{box-sizing:border-box;}
+
+/* Older browsers (IE) do not know the HTML5 elements */
+article,aside,figcaption,figure,footer,header,main,nav,section{display:block;}
+
+html{font-size:100%;}
+
+body{
+  margin:0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1rem;
+  line-height:1.65;
+  color:#2b1d12;
+  background:#fdf9f3;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header{
+  background:#7b4a25;
+  color:#fff;
+  padding:1rem 1.5rem;
+  border-bottom:4px solid #d99b4c;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  color:#fff;
+  text-decoration:none;
+  font-size:1.35rem;
+  font-weight:bold;
+  letter-spacing:.3px;
+}
+.brand:hover,
+.brand:focus{color:#fff; text-decoration:underline;}
+
+.main-nav{margin-top:.75rem;}
+.main-nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25rem;
+}
+.main-nav a{
+  display:block;
+  padding:.5rem .9rem;
+  color:#fff;
+  text-decoration:none;
+  border-radius:4px;
+  border:1px solid transparent;
+}
+.main-nav a:hover,
+.main-nav a:focus{
+  color:#fff;
+  background:rgba(255,255,255,.15);
+  text-decoration:underline;
+}
+.main-nav a.active{
+  background:#d99b4c;
+  color:#2b1a08;
+  font-weight:bold;
+  text-decoration:underline;
+}
+
+/* ---------- Main content ---------- */
+main{
+  max-width:1000px;
+  margin:0 auto;
+  padding:1.5rem;
+}
+
+h1{
+  font-size:1.9rem;
+  color:#7b4a25;
+  border-bottom:2px solid #e6d7c2;
+  padding-bottom:.35rem;
+  margin-top:.2rem;
+}
+h2{font-size:1.35rem; color:#7b4a25; margin-top:1.5rem;}
+h3{font-size:1.1rem; color:#7b4a25;}
+
+a{color:#8a4b16; text-decoration:underline;}
+a:hover,
+a:focus{color:#5a2d0b;}
+
+/* ---------- Two-column layout (no tables) ---------- */
+.columns{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2rem;
+  margin-top:1rem;
+}
+.columns > .main-col{flex:2 1 380px; min-width:0;}
+.columns > .side-col{
+  flex:1 1 220px;
+  background:#f6ecdc;
+  padding:1rem 1.25rem;
+  border-left:4px solid #d99b4c;
+  border-radius:4px;
+}
+.columns > .side-col h2{margin-top:0;}
+
+/* ---------- Card grid ---------- */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin:1rem 0;
+  padding:0;
+  list-style:none;
+}
+.cards li{
+  flex:1 1 220px;
+  background:#fff;
+  border:1px solid #e6d7c2;
+  border-radius:6px;
+  padding:1rem;
+}
+.cards li h2,
+.cards li h3{margin-top:0; font-size:1.1rem;}
+
+/* ---------- Tables (data only) ---------- */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:1rem 0;
+  background:#fff;
+}
+caption{
+  text-align:left;
+  font-weight:bold;
+  padding:.35rem 0;
+  color:#7b4a25;
+}
+th,td{
+  border:1px solid #e6d7c2;
+  padding:.5rem .75rem;
+  text-align:left;
+}
+th{background:#f6ecdc;}
+
+/* ---------- Forms ---------- */
+form{max-width:520px;}
+form label{display:block; margin-top:.75rem; font-weight:bold;}
+form input,
+form textarea,
+form select{
+  width:100%;
+  padding:.5rem;
+  border:1px solid #e6d7c2;
+  border-radius:4px;
+  font:inherit;
+  background:#fff;
+}
+form button{
+  margin-top:1rem;
+  padding:.6rem 1.2rem;
+  background:#7b4a25;
+  color:#fff;
+  border:none;
+  border-radius:4px;
+  font:inherit;
+  cursor:pointer;
+}
+form button:hover{background:#d99b4c; color:#2b1a08;}
+
+/* ---------- Images ---------- */
+img{width:600px; max-width:100%; height:auto; display:block;}
+figure{margin:1rem 0;}
+figcaption{font-size:.9rem; color:#5a4a3a;}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background:#7b4a25;
+  color:#fff;
+  padding:1rem 1.5rem;
+  margin-top:2rem;
+  font-size:.95rem;
+}
+.site-footer a{color:#ffd9a0;}
+
+/* ---------- Breadcrumbs ---------- */
+.breadcrumbs{font-size:.9rem; margin-bottom:1rem;}
+.breadcrumbs ol{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+}
+.breadcrumbs li + li::before{
+  content:"›";
+  margin-right:.35rem;
+  color:#888;
+}
+
+/* ---------- Print styles ---------- */
+@media print{
+  .main-nav,
+  .breadcrumbs,
+  .site-footer,
+  form button{display:none;}
+
+  body{background:#fff; color:#000; font-size:12pt;}
+  main{max-width:none; padding:0;}
+  a{color:#000; text-decoration:underline;}
+  main a[href^="http"]::after,
+  main a[href$=".html"]::after{
+    content:" (" attr(href) ")";
+    font-size:.85em;
+  }
+  .site-header{background:#fff; color:#000; border-bottom:1px solid #000; padding:0 0 .5rem;}
+  .brand{color:#000; font-size:14pt;}
+  .columns{display:block;}
+  .side-col{border:1px solid #999; background:#fff;}
+  h1,h2,h3{page-break-after:avoid;}
+  img{max-width:100%;}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:640px){
+  .main-nav ul{flex-direction:column;}
+  .columns{flex-direction:column;}
+}
